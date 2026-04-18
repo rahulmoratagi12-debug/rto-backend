@@ -7,12 +7,10 @@ app.use(cors());
 app.use(express.json());
 
 /* =========================
-   MongoDB Atlas Connection (NORMAL)
+   MongoDB Atlas Connection (ENV BASED)
 ========================= */
 
-mongoose.connect(
-  "mongodb://rahulmoratagi12_db_user:Rahul123@ac-g8hyd7a-shard-00-00.markujt.mongodb.net:27017,ac-g8hyd7a-shard-00-01.markujt.mongodb.net:27017,ac-g8hyd7a-shard-00-02.markujt.mongodb.net:27017/rtoDB?ssl=true&replicaSet=atlas-d01zwh-shard-0&authSource=admin&retryWrites=true&w=majority"
-)
+mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Atlas Connected"))
   .catch(err => console.log(err));
 
@@ -81,6 +79,8 @@ app.get("/", (req, res) => {
 /* =========================
    Server
 ========================= */
-app.listen(5000, () => {
-  console.log("Server running on port 5000");
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
